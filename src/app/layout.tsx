@@ -12,9 +12,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body className="min-h-screen antialiased">
-        <RootProvider search={{ options: { type: "static" } }}>{children}</RootProvider>
+        <RootProvider
+          theme={{ defaultTheme: "dark", forcedTheme: "dark", enableSystem: false }}
+          search={{ options: { type: "static" } }}
+        >
+          {children}
+        </RootProvider>
       </body>
     </html>
   );
