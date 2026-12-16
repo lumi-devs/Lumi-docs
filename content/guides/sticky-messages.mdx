@@ -1,0 +1,31 @@
+---
+title: Sticky Messages
+description: Pin persistent messages that automatically re-post at the bottom of a channel.
+---
+
+Sticky Messages keep an important notice visible at the bottom of a channel by deleting the previous sticky and re-posting it after new user messages arrive.
+
+## Commands
+
+Requires **Manage Messages** (or the `utility.sticky` permit). Aliases: `sm`, `stickymessage`.
+
+| Command | Description |
+| :--- | :--- |
+| `/sticky add <content> [channel] [threshold]` | Set a sticky message for the current or specified channel |
+| `/sticky remove [channel]` | Remove the sticky message from a channel |
+| `/sticky bump [channel]` | Manually re-post the sticky message at the bottom |
+| `/sticky show` | List all active sticky messages in the server |
+| `/sticky reset` | Remove all sticky messages in the server |
+
+## Template Variables
+
+- `{servername}`, `{serverid}`, `{membercount}`
+- `{channel}`, `{channelname}`
+- `{user}`, `{username}`
+
+## Limits & Behavior
+
+- Default threshold is **2 messages** (configurable from 1 to 20).
+- Maximum of **6 sticky messages** per server by default (configurable in `/lumi`).
+- If a sticky message is manually deleted, it re-creates on the next message cycle.
+- Deleting a channel automatically cleans up its sticky configuration.

@@ -1,0 +1,20 @@
+---
+title: Server Branding
+description: Customize the bot's server-specific avatar, banner, and bio from the /lumi control panel.
+---
+
+Server administrators can customize how Lumi appears per server using Discord Server Profiles from `/lumi` → **Settings** → **Server Branding**.
+
+## Customization Options
+
+- **Profile Picture (Avatar):** Upload an image directly via Discord's file upload modal.
+- **Banner:** Upload a server-specific banner image via Discord's file upload modal.
+- **Bio:** Set a custom server bio (the bot's hardcoded `Source code: https://github.com/lumi-devs/Lumi` footer is always appended).
+
+## Bot Owner Policies
+
+Bot owners can globally enable or disable custom prefixes and server branding via `/owner policy`:
+
+```text
+/owner policy allow_custom_prefix:<true|false> allow_server_branding:<true|false>
+```

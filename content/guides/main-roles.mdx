@@ -1,0 +1,22 @@
+---
+title: Main Roles Protection
+description: Protect critical server roles from dangerous permission escalation and mention spam.
+---
+
+Main Roles extends server security by protecting up to **25 critical roles** (plus `@everyone`) from dangerous permission escalation and untrusted mass-mentions.
+
+## Commands
+
+Requires **Administrator** (or the `admin.config` permit).
+
+| Command | Description |
+| :--- | :--- |
+| `/mainrole add <role>` | Register a role as a protected Main Role |
+| `/mainrole remove <role>` | Remove a role from Main Role protection |
+| `/mainrole show` | List all registered Main Roles |
+| `/mainrole reset` | Clear all registered Main Roles |
+
+## Protections
+
+- **Permission Stripping:** If `Administrator`, `Manage Server`, `Manage Roles`, `Manage Channels`, `Manage Webhooks`, `Ban Members`, `Kick Members`, or `Moderate Members` is granted to a protected Main Role (or `@everyone`), Lumi automatically strips those dangerous permissions back off and logs a security alert.
+- **Mention Protection:** Messages from untrusted members that ping a protected Main Role are deleted and logged.

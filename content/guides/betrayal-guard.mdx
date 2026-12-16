@@ -1,0 +1,16 @@
+---
+title: Betrayal Guard
+description: Protect your server against compromised or rogue trusted role holders.
+---
+
+Betrayal Guard monitors **trusted role holders** inside Anti-Nuke. Instead of giving trusted accounts unlimited access, it tracks their destructive actions **independently per action type** across 1-minute and 1-hour windows.
+
+## How It Works
+
+- Tracks each action type (`ban`, `kick`, `channel-delete`, `role-delete`, `webhook-create`, etc.) separately.
+- **Minute limit (default: 8)** and **Hour limit (default: 40)** per action type.
+- When a trusted member exceeds either threshold, Lumi triggers the configured `responseTrustedAbuse` action (default: `revoke-trust`, or `quarantine` / `ban` / `log`) and sends a security log card.
+
+## Configuration
+
+Configure `betrayalGuardEnabled`, `trustedMaxPerMinute`, `trustedMaxPerHour`, and `responseTrustedAbuse` under **Anti-Nuke** in `/lumi`, or inspect live thresholds with `/antinuke`.

@@ -11,6 +11,10 @@
     "afk",
     "logging",
     "security",
+    "main-roles",
+    "betrayal-guard",
+    "sticky-messages",
+    "server-branding",
     "permits",
     "custom-emojis"
   ]
