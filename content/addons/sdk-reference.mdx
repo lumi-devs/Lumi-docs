@@ -1,21 +1,102 @@
 ---
 title: SDK Reference
-description: Every export of the lumi addon SDK package, generated from source.
+description: Complete API reference for @lumi/addon-kit, @lumi/module-contracts, @lumi/ui, and @lumi/module-kit/testing.
 ---
 
-import { SdkReferenceSections, SdkExportCount } from "@/components/generated-tables";
+Third-party add-ons import from `@lumi/addon-kit` (re-exporting `@lumi/module-contracts`, `@lumi/permits` helpers, and module utilities) and build Discord UI with `@lumi/ui` (**Components V2 only** — `EmbedBuilder` is banned).
 
-The one supported import surface for third-party addon code is the `lumi` package and its
-subpath exports (`lumi/commands`, `lumi/config`, `lumi/discord`, `lumi/interactions`, `lumi/kv`,
-`lumi/permissions`, `lumi/redis`, `lumi/scheduling`, `lumi/ui`, `lumi/utils`), mapped in the
-repo's root `package.json` `"exports"` field to files under
-`packages/core/src/lib/addon-sandbox/sdk/`. Addon code should never import `#lib/*` or
-`#modules/*` directly — those aliases are for host code, not addons, and are not a stable
-surface.
+## Defining an Add-on
 
-Below is every function, class, interface, type, and constant each subpath exports, grouped by
-import path, with the signature exactly as the TypeScript compiler sees it. This page has
-<SdkExportCount /> entries and is generated from the SDK source on every docs build — it can
-never drift out of date with the actual package.
+```ts
+import { defineAddon } from "@lumi/addon-kit";
+import { ephemeralCard, makeSuccessCard } from "@lumi/ui";
+import { SlashCommandBuilder } from "discord.js";
+import { z } from "zod";
 
-<SdkReferenceSections />
+const ConfigSchema = z.object({
+  greeting: z.string().default("Hello!"),
+});
+
+export default defineAddon({
+  name: "hello-addon",
+  displayName: "Hello Add-on",
+  emoji: "👋",
+  description: "Example third-party add-on",
+  version: "1.0.0",
+  config: ConfigSchema,
+  permitNodes: ["addon.hello"],
+  commands: [
+    {
+      data: new SlashCommandBuilder()
+        .setName("hello")
+        .setDescription("Say hello"),
+      guildOnly: true,
+      requiredPermit: "addon.hello",
+      async execute(interaction, services) {
+        const guildId = interaction.guildId!;
+        const cfg = await services.moduleConfig.read(guildId, "hello-addon");
+        const count = await services.data.guild(guildId).incr("uses");
+        await interaction.reply(
+          ephemeralCard(
+            makeSuccessCard("Hello!", [
+              { label: "Greeting", value: String(cfg?.greeting ?? "Hello!") },
+              { label: "Uses", value: String(count) },
+            ]),
+          ),
+        );
+      },
+    },
+  ],
+});
+```
+
+## `manifest.json` (`apiVersion: 3`)
+
+```json
+{
+  "apiVersion": 3,
+  "name": "hello-addon",
+  "displayName": "Hello Add-on",
+  "emoji": "👋",
+  "description": "Example third-party add-on",
+  "version": "1.0.0",
+  "category": "Utility",
+  "entry": "index.ts",
+  "minBotVersion": ">=2.0.0",
+  "requirements": [],
+  "dependencies": {},
+  "conflicts": []
+}
+```
+
+## `ModuleServices` Surface (Add-ons)
+
+Add-ons receive a scoped `ModuleServices` object (never `services.db`):
+
+| Property | Type | Purpose |
+| :--- | :--- | :--- |
+| `services.data` | `ScopedDataStore` | Scoped KV & atomic counters (`guild`, `user`, `member`, `channel`, `role`, `global`, `custom`) with `get`, `getMany`, `set`, `delete`, `list`, `incr`, `incrBounded`, `take`, `takeIf`, `withLock`. |
+| `services.cache` | `NamespacedCache` | Redis-backed cache scoped to `mod:<name>` (`getOrLoad`, `set`, `delete`, `namespace`). |
+| `services.locks` | `ModuleLockService` | Distributed Redis locks & cooldown primitives (`withKeyLock`, `claimCooldown`). |
+| `services.moduleConfig` | `ModuleConfigReader` | Read validated guild module configuration (`read(guildId, moduleName)`). |
+| `services.permits` | `PermitService` | Evaluate permit nodes via `hasPermitAccess`. |
+| `services.ui` | `@lumi/ui` | Components V2 card builders (`makeCard`, `makeInfoCard`, `makeSuccessCard`, `makeErrorCard`, `makeWarningCard`, `ephemeralCard`). |
+| `services.scheduler` | `ModuleScheduler` | Register cron or interval tasks cleaned up automatically on unload. |
+| `services.rpc` | `ModuleRpcService` | Register authenticated HTTP RPC routes (`registerRoute`). |
+| `services.capabilities` | `ModuleCapabilityRegistry` | Provide or consume typed cross-module capabilities. |
+| `services.shop` | `ShopPerkRegistry` | Register timed/consumable perks sold through the Economy shop. |
+
+## Unit Testing (`@lumi/module-kit/testing`)
+
+```ts
+import { createMockModuleServices } from "@lumi/module-kit/testing";
+import { describe, expect, it } from "vitest";
+
+describe("my addon", () => {
+  it("stores scoped data in memory", async () => {
+    const services = createMockModuleServices();
+    await services.data.guild("g1").set("key", { ok: true });
+    expect(await services.data.guild("g1").get("key")).toEqual({ ok: true });
+  });
+});
+```

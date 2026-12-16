@@ -48,21 +48,11 @@ See [RPC Reference](/docs/reference/rpc) for the full table.
 
 ## Postgres: system of record
 
-Postgres is the durable store, fronted by PgBouncer in transaction-pooling mode. The worker
-connects through the pooler (`POSTGRES_URL`), while migrations use the direct URL
-(`DIRECT_POSTGRES_URL`) — pooled connections cannot run DDL reliably. Because a fixed
-per-process pool multiplies by shard count, the pool size is derived from a fleet-wide budget
-(`POSTGRES_POOL_TOTAL`, default 80) divided across shards; `POSTGRES_POOL_MAX` overrides it for
-pooler-fronted setups. Modules reach the database through `container.db`, never the raw Prisma
-client.
+PostgreSQL 18 is the durable store, accessed via Prisma (`@lumi/db`) with versioned migrations. Modules never import `@prisma/client` directly; first-party modules use `services.db` and `services.data`, while third-party add-ons use `services.data` (`ScopedDataStore`).
 
-## Redis: bus, cache, and coordination
+## Redis: cache, locks, and invalidation
 
-Redis carries everything ephemeral: the Streams event bus (`packages/event-bus`) relaying fired
-scheduled-task effects from the primary shard to every shard, shared caches invalidated through
-the invalidation bus rather than raw deletes, and shard telemetry. Redis can run standalone,
-behind sentinels, or as a cluster (`REDIS_CLUSTER_NODES`); the dashboard never connects to it at
-all.
+Redis 8 (single endpoint) backs L2 caching (`@lumi/cache`), exact-key pub/sub invalidation (`@lumi/redis`), distributed locks (`services.locks`), RPC rate limiting, and `@lumi/scheduler` job leases.
 
 ## Fleet visibility
 

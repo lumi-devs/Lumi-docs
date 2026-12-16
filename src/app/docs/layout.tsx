@@ -1,6 +1,6 @@
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import type { ReactNode } from "react";
-import { VersionBanner } from "@/components/version-banner";
+import { LUMI_VERSION, VersionBanner } from "@/components/version-banner";
 import { source } from "@/lib/source";
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -9,7 +9,16 @@ export default function Layout({ children }: { children: ReactNode }) {
       <VersionBanner />
       <DocsLayout
         tree={source.pageTree}
-        nav={{ title: "Lumi Docs" }}
+        nav={{
+          title: (
+            <span className="flex items-center gap-2 font-semibold">
+              <span>Lumi Docs</span>
+              <span className="rounded-md bg-indigo-500/15 px-1.5 py-0.5 font-mono text-xs text-indigo-300">
+                {LUMI_VERSION}
+              </span>
+            </span>
+          ),
+        }}
         githubUrl="https://github.com/lumi-devs/Lumi"
       >
         {children}

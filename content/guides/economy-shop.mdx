@@ -59,9 +59,9 @@ provider.
 
 ### Sell a role
 
-```
+```text
 /shop-admin add kind:role role:@VIP price:500
-```
+```text
 
 The item name and ID come from the role name unless you pass `name`. The ID is a lowercase slug, so
 `@VIP` becomes `vip`. Use that ID for later edits and removals.
@@ -79,9 +79,9 @@ bot's role above the role you are selling and try again.
 
 ## Sell a perk
 
-```
+```text
 /shop-admin add kind:perk perk:leveling.xp_boost_2x price:500 duration_days:7
-```
+```text
 
 Perks are features owned by other modules. The economy module charges the member, and the module that
 owns the perk delivers it. If the owning module is disabled, the item shows as unavailable rather than
@@ -104,11 +104,11 @@ Discord timeout.
 
 ### Change or delete an item
 
-```
+```text
 /shop-admin list
 /shop-admin edit item:vip price:750 stock:20
 /shop-admin remove item:vip
-```
+```text
 
 `item` takes the item ID from autocomplete, not the display name. `stock:0`, `per_user_limit:0`,
 `sale_price:0`, `sale_hours:0`, and `duration_days:0` clear the value. Editing keeps the item ID, so
@@ -119,9 +119,9 @@ already bought it.
 
 Bot owners can add a perk that appears in every server:
 
-```
+```text
 /shop-admin add scope:global kind:perk perk:leveling.xp_boost_2x price:1000
-```
+```text
 
 Global items must be perks because roles exist inside one server. Server admins cannot edit or remove
 global items. A server item with the same ID takes priority over a global item.

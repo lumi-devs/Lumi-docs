@@ -4,26 +4,15 @@ description: "Run Lumi Music and Audio: audio node setup, playback and queue com
 ---
 
 
-The Music and Audio module plays audio in Discord voice channels. It provides queue controls,
-filters, lyrics, saved tracks, and a button-driven player card, and it connects to either the built-in
-NodeLink engine or an external Lavalink node.
+The Music and Audio module plays audio in Discord voice channels using **Lavalink v4 via Shoukaku**. It provides queue controls, filters, **synced lyrics** (live-updating every 2 seconds with a Stop button, falling back to static lyrics), saved tracks, and a button-driven player card.
 
 ## Audio node requirements
 
-The module needs a reachable audio node. `AUDIO_ENGINE` selects `nodelink` (the default, JavaScript
-native) or `lavalink`. The primary node is read from `LAVALINK_HOST`, `LAVALINK_PORT`,
-`LAVALINK_PASSWORD`, and `LAVALINK_SECURE`.
+The module needs a reachable **Lavalink v4** node. The primary node is read from `LAVALINK_HOST`, `LAVALINK_PORT`, `LAVALINK_PASSWORD`, and `LAVALINK_SECURE`.
 
-Set `AUTO_START_LOCAL_AUDIO_SERVER=true` to let Lumi download and manage a local server process. Leave
-it false when you run your own node. `AUDIO_NODES` adds external nodes as a comma-separated list of
-`name@host:port:password:secure` entries, for example `us-1@10.0.0.1:2333:secret:false`. When it is
-set, Lumi connects to those nodes instead of the single `LAVALINK_*` node; a managed local server is
-still added first. The authenticated RPC `/healthz` reports an `audio` check with the engine name, and
-that check stays unhealthy until a node is connected.
+`AUDIO_NODES` adds external nodes as a comma-separated list of `name@host:port:password:secure` entries (for example, `us-1@10.0.0.1:2333:secret:false`). The authenticated RPC `/healthz` reports an `audio` check that stays unhealthy until at least one Lavalink node is connected.
 
-A local NodeLink server uses about 156 MB; `NODELINK_CLUSTER=true` enables multi-worker clustering and
-uses about 513 MB. In a sharded deployment, point every replica at the same external nodes and leave
-`AUTO_START_LOCAL_AUDIO_SERVER=false`, so four processes do not compete for one local port.
+In a sharded deployment, point every replica at the same external Lavalink nodes.
 
 ## Audio commands
 

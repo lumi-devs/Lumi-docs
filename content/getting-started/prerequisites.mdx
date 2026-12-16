@@ -1,12 +1,21 @@
 ---
 title: Prerequisites
-description: What you need installed before you boot Lumi.
+description: What you need installed before running Lumi v2.1.0.
 ---
 
-- **Nix** with flakes enabled. Everything else (Bun, tooling) comes from the repo devshell —
-  enter it with `nix develop` before running any `bun` command.
-- **Docker** with the Compose v2 plugin, for Postgres, PgBouncer, Redis, and the worker
-  containers.
-- A **Discord application** with a bot token (`BOT_TOKEN`), invited to your test server.
+## Runtime & Infrastructure
+
+- **Docker** with the **Compose v2** plugin (recommended) — starts PostgreSQL 18, Redis 8, database migrations, and the bot.
+- **Bun 1.4.4+** — only required if running from source or developing modules/add-ons. (`nix develop` is available in the repo if you use Nix, but optional.)
+- **PostgreSQL 18+** and **Redis 8+** (single endpoint; no Cluster or Sentinel required).
+- **Lavalink v4** node (optional) — required only if you enable the **Music & Audio** module.
+
+## Discord Application
+
+Create an application in the [Discord Developer Portal](https://discord.com/developers/applications):
+
+1. Enable a **Bot** user and copy `BOT_TOKEN`.
+2. Under **Privileged Gateway Intents**, enable **Server Members** and **Message Content** (and **Presence** if you set `LEAN_MEMORY=false`).
+3. Invite the bot with `bot` and `applications.commands` scopes.
 
 Continue to [Quickstart](/docs/getting-started/quickstart) to boot the stack.
