@@ -63,9 +63,4 @@ reporting. Shard assignment itself stays discord.js's job — the telemetry laye
 
 ## Outbound traffic and observability
 
-A single worker talks to Discord directly. Once multiple workers share a bot token, point
-`DISCORD_PROXY_URL` at the shared outbound REST proxy (nirn-proxy, `scale` Compose profile) so
-REST calls are centrally rate-limited. Tracing, metrics, and health probes come from
-`packages/observability` — OpenTelemetry to the collector, Tempo for traces, Prometheus for
-metrics, Grafana for display — all behind the `observability` Compose profile. See
-[Observability](/docs/deploy/observability).
+Metrics and health probes are served directly by `packages/observability` on `:9090` (`/metrics` for Prometheus, `/healthz`, and `/readyz`) alongside the internal HTTP RPC health endpoints on `:8091`. See [Observability](/docs/deploy/observability).

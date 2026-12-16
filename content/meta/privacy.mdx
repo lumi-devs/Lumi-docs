@@ -1,0 +1,25 @@
+---
+title: End-User Data & Privacy
+description: How Lumi handles server and user data, manifest end-user data statements, and privacy export/deletion commands.
+---
+
+Lumi is self-hosted software licensed under **AGPL-3.0**. Each operator runs their own bot instance, PostgreSQL database, and Redis store.
+
+## Module End-User Data Statements
+
+Every first-party module in `modules/*/*/manifest.json` (and third-party add-ons) declares an `endUserDataStatement` field describing what data it stores or processes:
+
+- **Ephemeral / stateless modules** (such as `info`, `nick`, `quote`, `logs`, `join-gate`): evaluate Discord events or render responses on demand without persisting user content.
+- **Bounded memory caches** (such as `snipe`): keep recent deleted/edited message content in process memory for at most 15 minutes and never write it to PostgreSQL.
+- **Persistent guild/user modules** (such as `economy`, `leveling`, `mod`, `tickets`, `reminders`, `afk`, `verification`, `backups`, `stats`): store structured records in PostgreSQL and short-lived cache/rate counters in Redis.
+
+## Privacy Export & Deletion
+
+Bot owners can export or delete a user's stored data directly from Discord:
+
+- `/owner privacy_export` — exports stored user records across core tables and modules.
+- `/owner privacy_delete` — deletes stored user records across core tables and invokes module/add-on user-data deletion hooks.
+
+## Self-Hosting Responsibility
+
+Because Lumi is self-hosted, the server/bot operator is responsible for securing their PostgreSQL, Redis, and RPC credentials (`RPC_INTERNAL_TOKEN`) and complying with Discord's Terms of Service and applicable privacy laws.

@@ -62,12 +62,15 @@ export default defineAddon({
   "version": "1.0.0",
   "category": "Utility",
   "entry": "index.ts",
-  "minBotVersion": ">=2.0.0",
+  "minBotVersion": ">=2.1.0",
+  "endUserDataStatement": "Stores per-guild greeting settings only; does not persist user messages.",
   "requirements": [],
   "dependencies": {},
   "conflicts": []
 }
 ```
+
+> All first-party modules and add-ons should declare `endUserDataStatement` (max 1,000 characters) in `manifest.json` describing what end-user data, if any, is stored or processed.
 
 ## `ModuleServices` Surface (Add-ons)
 
