@@ -1,27 +1,23 @@
 ---
-title: Overview
-description: Choosing between a single container, Docker Compose profiles, and Kubernetes.
+title: Deployment Overview
+description: Self-hosting Lumi v2.1.0 with Docker Compose or Bun from source.
 ---
 
-Lumi ships two deployment paths, both built from the same worker image.
+Lumi ships as a single-node bot container (`ghcr.io/lumi-devs/lumi-bot:latest`) or a multi-cluster Compose profile (`--profile scale`) for sharded deployments.
 
-## Docker Compose
+## Docker Compose (Recommended)
 
-The default for self-hosting a single bot. `docker compose up -d` runs one worker against
-Postgres/PgBouncer/Redis; opt-in profiles add the dashboard, a second worker replica plus a
-shared REST proxy, or a full observability stack. See
-[Docker Compose](/docs/deploy/docker-compose).
+`docker compose up -d` starts:
 
-## Kubernetes
+- `postgres` — PostgreSQL 18
+- `redis` — Redis 8
+- `migrate` — One-shot Prisma migration runner (`bun run db:migrate:deploy`)
+- `bot` — Lumi bot process (`:8091` HTTP RPC, `:9090` Prometheus metrics)
 
-For running Lumi as part of a larger cluster, or when you need the worker fleet managed by
-Kubernetes primitives — a `StatefulSet` for shard-owning workers, a `Job` for migrations, and
-readiness/liveness probes wired to the worker's own health endpoints. See
-[Kubernetes](/docs/deploy/kubernetes).
+## Multi-Cluster Sharding
 
-## Picking one
+For large deployments, start the `--profile scale` services (`cluster-1` through `cluster-4`) instead of `bot`. Each replica owns a disjoint shard slice (`SHARDS=0-24`, etc.). See [Scaling](/docs/deploy/scaling).
 
-Start with Compose. Move to Kubernetes only once you're actually running Lumi across more than
-one host or want cluster-native scaling and rollout mechanics — the worker process itself is
-identical either way, and `SHARD_LIST`/`TOTAL_SHARDS` mean the same thing in both. See
-[Scaling](/docs/deploy/scaling) for how shard count relates to replica count under either path.
+## External Dashboard
+
+The web dashboard ships separately at [`lumi-devs/lumi-dashboard`](https://github.com/lumi-devs/lumi-dashboard) and connects to the bot's bearer-authenticated HTTP RPC API on `:8091`.

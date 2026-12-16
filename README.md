@@ -13,7 +13,7 @@ Built with **Next.js 16**, **React 19**, **Fumadocs 16**, and **Tailwind CSS 4**
 - `content/getting-started/` — Prerequisites, quickstart, configuration, and updates.
 - `content/guides/` — Guides for moderation, automod, main roles, betrayal guard, sticky messages, server branding, logging, tickets, economy, and permits.
 - `content/addons/` — SDK reference and packaging guides for third-party add-ons.
-- `content/deploy/` — Docker Compose, Kubernetes, Prometheus observability, and sharding.
+- `content/deploy/` — Docker Compose, Prometheus observability, and multi-cluster sharding.
 - `content/reference/` — Architecture, CLI, commands, environment variables, permits, and HTTP RPC API.
 
 ## Local Development

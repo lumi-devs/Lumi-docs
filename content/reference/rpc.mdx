@@ -1,37 +1,24 @@
 ---
-title: RPC Reference
-description: Every dashboard-to-worker RPC action, generated from the contract.
+title: HTTP RPC API
+description: Internal HTTP RPC bridge for external dashboards and automation.
 ---
 
-import { RpcSliceTables, RpcCount } from "@/components/generated-tables";
+Lumi exposes a bearer-authenticated HTTP RPC server (`src/core/rpc.ts`, `src/core/rpcRouter.ts`) on `RPC_HTTP_PORT` (`8091` by default), rate-limited via Redis (`RPC_RATE_LIMIT_MAX`, `RPC_RATE_LIMIT_WINDOW`).
 
-The dashboard never touches Postgres, Redis, or the bot token. It posts one of <RpcCount />
-actions to the worker's internal RPC server, and the worker executes it.
+## Authentication
 
-## Envelope
+All `/api/v1/*` routes (except `auth: false` public module routes and `/healthz` / `/readyz` probes) require:
 
-Every call carries `id`, `action`, optional `guildId` and `actorId`, an optional W3C
-`traceparent` so the handler continues the caller's trace, and `data`. The contract lives in
-`packages/contracts/src/rpc/router.ts`: `rpcRouter` maps each wire action string to its handler
-definition — the auth requirement shown below, an input schema, and a summary. Responses are
-checked with `parseRpcResponse`, which rejects malformed envelopes — the two sides deploy
-independently, so the envelope is the one shape TypeScript cannot guarantee.
-
-```json title="Request envelope"
-// POST <worker>/rpc  (RPC_INTERNAL_TOKEN bearer)
-{
-  "id": "req-001",
-  "action": "guild.config.set",
-  "guildId": "123456789012345678",
-  "actorId": "987654321098765432",
-  "data": { "moduleName": "greeter", "key": "message", "value": "Hi!" }
-}
+```http
+Authorization: Bearer <RPC_INTERNAL_TOKEN>
 ```
 
-## Actions
+## Core Endpoints
 
-One table per contract slice (`packages/contracts/src/rpc/<slice>.ts`), showing the auth mode,
-timeout budget, the module that must be enabled for the action to run (when the action requires
-one), and its summary.
-
-<RpcSliceTables />
+- `GET /healthz`, `GET /readyz` — Liveness and readiness probes (bypass rate limiter).
+- `GET /api/v1/guilds/:guildId` — Guild metadata (or cluster IPC lookup).
+- `GET /api/v1/guilds/:guildId/modules` — Module catalog and per-guild enablement.
+- `POST /api/v1/guilds/:guildId/modules/:module/state` — Enable or disable a module.
+- `POST /api/v1/guilds/:guildId/settings` & `POST /api/v1/guilds/:guildId/settings/core` — Update module or core guild settings.
+- `GET /api/v1/permits/nodes` & `/api/v1/guilds/:guildId/permits*` — Permit node catalog and CRUD.
+- `GET /api/v1/addons*`, `POST /api/v1/addons/install`, `DELETE /api/v1/addons/modules/:name` — Add-on repo and install management.

@@ -1,12 +1,14 @@
 ---
 title: Changelog
-description: Where to find what changed between releases.
+description: Release history for Lumi v2.
 ---
 
-Every Lumi release is published on the [GitHub Releases](https://github.com/lumi-devs/Lumi/releases)
-page, with notes generated from the pull requests merged since the previous release. The whole
-monorepo (worker, dashboard, core and the rest) ships as one version, so that page is the complete
-history.
+For detailed release notes and tag history, see the [Lumi Releases](https://github.com/lumi-devs/Lumi/releases) page on GitHub.
 
-For this release's breaking changes specifically, see the [FAQ](/docs/meta/faq) and watch for
-version-support notes on [Updating](/docs/getting-started/updating).
+## v2.1.0
+
+- Separated the SvelteKit web dashboard into [`lumi-devs/lumi-dashboard`](https://github.com/lumi-devs/lumi-dashboard).
+- Removed Grafana provisioning and kept bare-bones Prometheus `/metrics`, `/healthz`, and `/readyz` observability.
+- Hardened the HTTP RPC router (`RpcBodyError`, bounded Prometheus route labels, probe rate-limit bypass).
+- Added **Main Roles** protection (`/mainrole`), per-action **Betrayal Guard**, **Sticky Messages** (`/sticky`), **Synced Lyrics** via LRCLIB, **Server Branding** in `/lumi`, and `/owner policy`.
+- Standardized audio on **Lavalink v4 via Shoukaku** (removed NodeLink).

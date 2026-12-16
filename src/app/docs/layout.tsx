@@ -19,7 +19,19 @@ export default function Layout({ children }: { children: ReactNode }) {
             </span>
           ),
         }}
-        githubUrl="https://github.com/lumi-devs/Lumi"
+        themeSwitch={{ enabled: false }}
+        links={[
+          {
+            text: "GitHub",
+            url: "https://github.com/lumi-devs/Lumi",
+            external: true,
+          },
+          {
+            text: "Dashboard",
+            url: "https://github.com/lumi-devs/lumi-dashboard",
+            external: true,
+          },
+        ]}
       >
         {children}
       </DocsLayout>
