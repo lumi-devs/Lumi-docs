@@ -6,15 +6,15 @@
 
 :root {
   color-scheme: dark;
-  --bg: #0b0e14;
-  --bg-raise: #10141d;
-  --border-soft: #1a2033;
-  --fg: #eef2f9;
-  --fg-muted: #8d96ad;
-  --accent: #6d8dff;
-  --accent-strong: #8fa6ff;
-  --accent-soft: rgb(109 141 255 / 0.1);
-  --accent-border: rgb(109 141 255 / 0.35);
+  --bg: #07090e;
+  --bg-raise: #0d111a;
+  --border-soft: rgba(255, 255, 255, 0.08);
+  --fg: #f1f5f9;
+  --fg-muted: #94a3b8;
+  --accent: #6366f1;
+  --accent-strong: #818cf8;
+  --accent-soft: rgba(99, 102, 241, 0.12);
+  --accent-border: rgba(99, 102, 241, 0.35);
 }
 
 html {
@@ -22,9 +22,11 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(99, 102, 241, 0.16), transparent),
+    var(--bg);
 }
 
 ::selection {
-  background: rgb(109 141 255 / 0.35);
+  background: rgba(99, 102, 241, 0.35);
 }
